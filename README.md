@@ -198,9 +198,25 @@ Simply releasing a patch for PackageA (v1.1.1) that removes support for v0.4 won
 It might seem sufficient to just pin the downstream packages to use v1.0.0, but there may be a lot of them to fix, and you can't be certain you're aware of them all.
 It also does nothing to prevent new compatibility issues from arising in the future.
 
-To fix this, you should still release a patch of PackageA (v1.1.1) that removes support for v0.4 of PackageB, but you should then mark v1.1.0 of PackageA as broken in the registry.
-To do this, simply make a PR to the registry, adding `yanked = true` to the `Version.toml` file under the version causing issues (in this case v1.1.0).
-This marks the release as broken and prevents it from being used by any package from then on.
+Release PackageA v1.1.1 with PackageB compatibility set to `0.5` in its `Project.toml`.
+In General, update the PackageB bound for PackageA v1.1.0 in PackageA's `Compat.toml`.
+
+```toml
+["1.1.0"]
+PackageB = "0.5"
+```
+
+If the existing table also covers other PackageA releases, split the range so that each affected release has one PackageB bound.
+Keep the Julia bounds as they are.
+On the same Julia version, a project that requires PackageB v0.4 can now resolve to PackageA v1.0.0, while PackageA v1.1.0 remains compatible with PackageB v0.5.
+
+#### Yanking a release
+
+Consider yanking when the release should be excluded from fresh resolution in every environment, for example because it contains a serious security vulnerability.
+Submit a PR to General adding `yanked = true` to the affected release's entry in `Versions.toml`.
+Pkg excludes that release from fresh resolution. An existing manifest that records the yanked release can still instantiate it if its recorded source tree is available.
+For a security incident, identify affected versions in an advisory and tell users how to update to a known-good release or mitigate the issue.
+See [General's yanking guidance](https://github.com/JuliaRegistries/General#when-is-yanking-a-release-appropriate).
 
 ## Guidance on automatically enforcing guidelines
 
