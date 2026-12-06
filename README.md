@@ -24,6 +24,7 @@ including in pull requests, issues, and discussions.
 *   Comments and (possibly internal) docstrings should make the code accessible.
 *   PRs that change code must have appropriate tests.
 *   Changes to the code must be made via PR, not pushing to master.
+*   PR authors are responsible for every line they submit, including code and text produced with AI tools, and should be able to explain any of it in their own words.
 
 #### Reviewing, Approving, and Merging PRs
 
@@ -85,6 +86,30 @@ Anything detailed here should be considered less important than the main Collabo
 *   You should help __review__ your PRs, even though you cannot __approve__ your own PRs.
 
     *   For instance, start the review process by commenting on why certain bits of the code changed, or highlighting places where you would particularly like reviewer feedback.
+
+## Guidance on using AI tools
+
+AI tools can help with code, tests and descriptions, and many maintainers use them too. The PR author is still the one asking for review, and review time is the scarcest resource in a community project.
+
+*   The author should write or direct the first draft and own its design.
+    *   You should know why the change is shaped the way it is, not only that the tests pass.
+    *   If you could not have reasoned about the change without the tool, start with something smaller.
+*   You must understand and be able to explain every change in your PR, and the existing code it touches.
+    *   "The tool wrote it" is not an answer to a review question.
+*   Review the diff yourself and run the tests before requesting review.
+    *   Remove generated churn: unrelated reformatting, unused helpers, speculative options.
+    *   Never weaken, skip or delete a test to make it pass.
+*   State in the PR description when AI tools were used substantially.
+    *   One line is enough, for example "An AI tool drafted the tests; I reviewed and edited them."
+    *   Autocomplete, spelling and grammar help do not need disclosure.
+*   Review discussions should be handled by you, personally.
+    *   Keep replies short and in your own words. Translation and grammar help are fine.
+    *   Long generated replies cost reviewers time, even when they are correct.
+    *   Do not paste a reviewer's comment into a tool and post its answer unchecked.
+*   PR descriptions and issues should be short: what changed, why, and how it was tested.
+    *   Bug reports found with AI tools should be checked by you and include a reproducer you have run.
+*   A contribution should be worth more to the project than the time it takes to review it.
+*   Maintainers may ask for an explanation in your own words, ask for a smaller or reworked PR, or close PRs that look like unreviewed generated output.
 
 ## Guidance on reviewing PRs
 
